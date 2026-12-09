@@ -1,0 +1,40 @@
+.publication-title {
+  font-size: 5.5rem !important;
+}
+
+.paper-results {
+  align-items: start;
+}
+
+.paper-results .result-figure {
+  max-width: 39rem;
+  margin-inline: auto;
+}
+
+@media screen and (max-width: 900px) {
+  .publication-title {
+    font-size: 4.5rem !important;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .publication-title {
+    font-size: 3.5rem !important;
+  }
+
+  .publication-header .hero-body {
+    padding-block: 2.5rem 2rem;
+  }
+
+  .teaser .hero-body {
+    padding-block: 1.4rem 2.4rem;
+  }
+
+  .paper-results.columns {
+    margin-inline: 0;
+  }
+
+  .paper-results.columns > .column {
+    padding-inline: 0;
+  }
+}

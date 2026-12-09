@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="KnotFlow directly generates structured, editable SVG geometry with flow matching over B&eacute;zier knots.">
+  <meta name="citation_title" content="KnotFlow: Geometry-Native Flow Matching over B&eacute;zier Knots for Structured Vector Graphics Generation">
+  <meta name="citation_author" content="Zhou, Jin">
+  <meta name="citation_author" content="Xu, Pengfei">
+  <meta name="citation_author" content="Huang, Hui">
+  <meta name="citation_conference_title" content="The 41st AAAI Conference on Artificial Intelligence">
+  <meta name="citation_pdf_url" content="assets/KnotFlow.pdf">
+  <meta name="theme-color" content="#225fb3">
+  <title>KnotFlow | AAAI 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/knotflow.css">
+  <script defer src="index.js"></script>
+</head>
+<body>
+  <main id="main-content">
+    <section class="hero publication-header">
+      <div class="hero-body">
+        <div class="container is-max-desktop has-text-centered">
+          <p class="venue-label">AAAI 2027</p>
+          <h1 class="title is-1 publication-title">KnotFlow</h1>
+          <p class="publication-subtitle">Geometry-Native Flow Matching over B&eacute;zier Knots for Structured Vector Graphics Generation</p>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="https://doudin404.github.io/">Jin Zhou</a>,</span>
+            <span class="author-block"><a href="https://pengfeixu.com">Pengfei Xu</a>,</span>
+            <span class="author-block"><a href="https://vcc.tech/~huihuang">Hui Huang</a></span>
+          </div>
+          <p class="publication-authors publication-affiliation">Guangdong Provincial Key Laboratory of Visual Media and Multidimensional Intelligence, CSSE, Shenzhen University</p>
+          <div class="publication-links">
+            <span class="link-block"><a class="external-link button is-normal is-rounded is-dark" href="assets/KnotFlow.pdf">Paper</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero teaser" aria-label="Representative KnotFlow results">
+      <div class="container is-max-desktop">
+        <div class="hero-body">
+          <figure class="publication-banner">
+            <a href="assets/figure-1.png" aria-label="Open full-size Figure 1"><img src="assets/figure-1.png" alt="Generated ColorSVG graphics, their corresponding anchors and handles, and more examples across categories."></a>
+            <figcaption class="figure-caption teaser-caption">
+              <strong>Representative KnotFlow generations on ColorSVG-100K.</strong>
+              Left: generated SVGs and their knot representations, visualized through anchors and B&eacute;zier handles. Right: additional outputs from category prompts, illustrating the diversity of the generated editable graphics.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="abstract">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered has-text-centered">
+          <div class="column is-four-fifths">
+            <h2 class="title is-3">Abstract</h2>
+            <div class="content has-text-justified">
+              <p>Unlike raster models that generate visible pixels directly, existing vector generators typically operate on serialized programs or learned latent spaces, leaving editable geometry entangled with syntax or recovered only indirectly. We introduce KnotFlow, a geometry-native flow-matching framework that represents a structured, path-based vector graphic as a sequence of continuous B&eacute;zier <em>knots</em>. Analogous to a pixel, each knot is an atomic unit that directly describes a local part of the graphic through its curve geometry, appearance, and structural attributes. Knot sequences form regular continuous tensors. KnotFlow models these tensors with a RoPE-based flow Transformer and uses index-relaxed geometric guidance to reduce interference from variations in knot placement. Among non-optimization methods, KnotFlow achieves leading results on both FIGR-SVG and ColorSVG-100K and offers the fastest generation, averaging 0.69 seconds per SVG. KnotFlow thus establishes a geometry-native paradigm for structured and editable vector graphics generation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="container is-max-desktop has-text-centered">
+        <h2 class="title is-3">Method</h2>
+        <figure class="method-figure">
+          <a href="assets/figure-2.png" aria-label="Open full-size Figure 2"><img src="assets/figure-2.png" alt="KnotFlow representation, index-relaxed supervision, generation and SVG export." loading="lazy"></a>
+          <figcaption class="figure-caption">
+            <strong>KnotFlow overview.</strong>
+            Fixed-capacity knot sequences encode geometry, structure, and fill. Flow matching supervises full rows, while Chamfer and moment losses relax index matching for anchors. The generated knots are assembled and exported as editable SVG.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section hero is-light" id="results">
+      <div class="container is-max-desktop has-text-centered">
+        <h2 class="title is-3">Qualitative Results</h2>
+        <div class="columns paper-results is-variable is-5">
+          <div class="column">
+            <figure class="result-figure">
+              <a href="assets/figure-4.png" aria-label="Open full-size Figure 4"><img src="assets/figure-4.png" alt="Paper Figure 4: qualitative comparison of KnotFlow and other methods on ColorSVG-100K." loading="lazy"></a>
+              <figcaption class="figure-caption"><strong>Qualitative comparison on ColorSVG-100K.</strong> All methods use shared category prompts. SVGBuilder examples are from its paper; the other outputs use the evaluated implementations.</figcaption>
+            </figure>
+          </div>
+          <div class="column">
+            <figure class="result-figure">
+              <a href="assets/figure-5.png" aria-label="Open full-size Figure 5"><img src="assets/figure-5.png" alt="Paper Figure 5: generated ColorSVG outputs for B&eacute;zier, Knot, RoPE, Chamfer, Moment and Full configurations." loading="lazy"></a>
+              <figcaption class="figure-caption"><strong>Qualitative ColorSVG ablation.</strong> Each configuration uses the same reference CLIP embedding and initial noise.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="citation">
+      <div class="container is-max-desktop content">
+        <div class="bibtex-header">
+          <h2 class="title is-3">BibTeX</h2>
+          <button class="copy-bibtex-btn" type="button" aria-label="Copy BibTeX citation"><span aria-hidden="true">&#10697;</span><span class="copy-text" aria-live="polite">Copy</span></button>
+        </div>
+        <pre><code id="bibtex-code">@inproceedings{zhou2027knotflow,
+  title     = {{KnotFlow}: Geometry-Native Flow Matching over
+               {B&eacute;zier} Knots for Structured Vector Graphics Generation},
+  author    = {Zhou, Jin and Xu, Pengfei and Huang, Hui},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2027}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <button class="scroll-to-top" type="button" title="Back to top" aria-label="Back to top" hidden>&#8593;</button>
+  <footer class="footer">
+    <div class="container content has-text-centered">
+      <p>This website adapts the <a href="https://doudin404.github.io/SketchFlow/">SketchFlow project page</a>, based on the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+    </div>
+  </footer>
+</body>
+</html>
